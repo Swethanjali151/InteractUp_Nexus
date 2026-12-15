@@ -1,0 +1,88 @@
+/* ==========================================================================
+   InteractUp Nexus Design System — Tokens & Variables
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #06080f;
+  --bg-elevated: #0d111d;
+  --bg-glass: rgba(15, 21, 36, 0.72);
+  --bg-glass-strong: rgba(12, 17, 29, 0.92);
+  --bg-ivory: #f6f4ef;
+  --bg-ivory-card: #ffffff;
+  --bg-ivory-muted: #ebe7de;
+
+  /* Ink & Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-dark: #0b1120;
+  --text-dark-secondary: #475569;
+
+  /* Brand & Dynamic Persona Accents */
+  --accent-primary: #3b82f6;
+  --accent-secondary: #6366f1;
+  --accent-amber: #f59e0b;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+  --accent-glow: rgba(59, 130, 246, 0.35);
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-light: rgba(15, 23, 42, 0.1);
+
+  /* Typography */
+  --font-display: 'Syne', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius & Elevation */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 4px 16px rgba(2, 6, 23, 0.18);
+  --shadow-md: 0 12px 36px rgba(2, 6, 23, 0.32);
+  --shadow-lg: 0 24px 64px rgba(2, 6, 23, 0.48);
+  --shadow-glow: 0 0 40px var(--accent-glow);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+
+  /* Layout */
+  --container-max: 1280px;
+  --nav-height: 76px;
+}
+
+/* Persona Theme Overrides */
+body[data-persona="students"] {
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-glow: rgba(59, 130, 246, 0.38);
+}
+
+body[data-persona="colleges"] {
+  --accent-primary: #10b981;
+  --accent-secondary: #0ea5e9;
+  --accent-glow: rgba(16, 185, 129, 0.35);
+}
+
+body[data-persona="companies"] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #f97316;
+  --accent-glow: rgba(245, 158, 11, 0.35);
+}
+
+body[data-persona="founders"] {
+  --accent-primary: #ec4899;
+  --accent-secondary: #6366f1;
+  --accent-glow: rgba(236, 72, 153, 0.35);
+}

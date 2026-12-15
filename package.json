@@ -1,0 +1,9 @@
+{
+  "name": "interactup-nexus-reimagined",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Reimagined digital identity and interactive platform for InteractUp (www.interactup.in) built for InteractUp Nexus National Hackathon Round 1.",
+  "scripts": {
+    "start": "npx serve -s . -l 3000"
+  }
+}

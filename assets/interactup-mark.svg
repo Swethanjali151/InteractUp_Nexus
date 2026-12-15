@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="iuGrad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="iuInner" x1="28" y1="28" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <!-- Stylized precision gear inspired by InteractUp's original emblem -->
+  <path d="M60 10L66.5 18.2C69.4 18.6 72.2 19.3 74.9 20.4L83.9 15.2L93.1 22.8L89.7 32.6C91.7 34.8 93.4 37.3 94.8 39.9L105.1 40.9L108.1 52.5L99.5 58.6C99.6 60 99.6 61.5 99.5 63L108.1 69.1L105.1 80.7L94.8 81.7C93.4 84.3 91.7 86.8 89.7 89L93.1 98.8L83.9 106.4L74.9 101.2C72.2 102.3 69.4 103 66.5 103.4L60 111.6L48.3 110.2L45.1 100.3C42.4 99.5 39.8 98.3 37.4 96.9L28 101.2L19.6 92.8L23.9 83.4C22.5 81 21.3 78.4 20.5 75.7L10.6 72.5L9.2 60.8L17.4 54.3C17.4 52.8 17.6 51.3 17.8 49.9L10.2 42.9L14.2 31.6L24.5 31.6C26.1 29.2 28 27 30.1 25L27.5 15L37.4 8.2L46 14.1C48.7 13.1 51.6 12.4 54.5 12.1L60 10Z" fill="url(#iuGrad)" opacity="0.95"/>
+  <circle cx="59" cy="60" r="35" fill="url(#iuInner)"/>
+  <!-- Speech Bubble Core -->
+  <path d="M40 46C40 40.4772 44.4772 36 50 36H69C74.5228 36 79 40.4772 79 46V60C79 65.5228 74.5228 70 69 70H56L45 79V70H50C44.4772 70 40 65.5228 40 60V46Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <!-- Signal Dots -->
+  <circle cx="51" cy="53" r="3.4" fill="#2563EB"/>
+  <circle cx="59.5" cy="53" r="3.4" fill="#6366F1"/>
+  <circle cx="68" cy="53" r="3.4" fill="#F59E0B"/>
+</svg>

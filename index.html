@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp Nexus — Reimagining India’s Youth, Campus & Startup Ecosystem</title>
+  <meta name="description" content="InteractUp is India’s professionally driven national youth organization bridging academia, public speaking, corporate execution, and startup ventures across 45+ campus chapters." />
+  <link rel="icon" type="image/svg+xml" href="./assets/interactup-mark.svg" />
+
+  <!-- Typography: Syne (Display), Plus Jakarta Sans (UI), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Three.js + GSAP 3 + ScrollTrigger (with graceful native fallbacks) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body data-persona="students">
+  <!-- Brand Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="./assets/interactup-mark.svg" alt="" class="preloader__mark" />
+    <div class="mono" style="font-size:0.75rem; letter-spacing:0.18em; color:#94a3b8;">INITIALIZING INTERACTUP NEXUS</div>
+    <div class="preloader__bar"><div class="preloader__fill"></div></div>
+  </div>
+
+  <!-- Ambient Spotlight Cursor Glow -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Right-Side Slide Rail Navigation -->
+  <aside class="slide-rail" id="slide-rail" aria-label="Section Slide Navigation">
+    <button class="slide-rail__dot is-active" data-rail="#top" data-label="01. Nexus Hero" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#story-slides" data-label="02. Story Slides" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#ecosystem" data-label="03. Ecosystem" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#speaker-booth" data-label="04. Speaker Booth" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#campus-map" data-label="05. Campus Map" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#labs" data-label="06. Venture & ROI" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#events" data-label="07. Competitions" type="button"></button>
+    <button class="slide-rail__dot" data-rail="#committees" data-label="08. Committees" type="button"></button>
+  </aside>
+
+  <!-- Floating Glassmorphic Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#top" class="brand" aria-label="InteractUp Home">
+        <img src="./assets/interactup-mark.svg" alt="InteractUp Mark" class="brand__logo" />
+        <div class="brand__text">
+          <span class="brand__name">InteractUp</span>
+          <span class="brand__tag">National Youth Nexus</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#story-slides">Journey</a></li>
+          <li><a href="#ecosystem">Ecosystem</a></li>
+          <li><a href="#speaker-booth">Speaker Booth</a></li>
+          <li><a href="#campus-map">Campuses</a></li>
+          <li><a href="#labs">Syndicate &amp; ROI</a></li>
+          <li><a href="#events">Competitions</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" title="Open Command Palette">
+          <span>Quick Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button class="btn btn--primary btn--sm" data-open-apply="Join InteractUp Community" type="button">
+          Join Nexus
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         HERO + 3D NEXUS CONSTELLATION + MULTI-AUDIENCE PERSONA SWITCHER
+         =================================================================== -->
+    <section class="hero" data-section-id="#top">
+      <canvas id="nexus-canvas" aria-hidden="true"></canvas>
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div>
+          <div class="hero__live-pill">
+            <span class="pulse-dot"></span>
+            <span>NEXUS NATIONAL HACKATHON &amp; 2026 COHORTS LIVE</span>
+          </div>
+
+          <span class="eyebrow" id="hero-eyebrow">For Students &amp; Young Professionals</span>
+          <h1 class="hero__title" id="hero-title">Conquer the stage.<br />Command the room.</h1>
+          <p class="hero__subtitle" id="hero-subtitle">
+            Practice live public speaking in zero-judgment Connect Circles, solve real corporate cases, and compete across 45+ Indian campuses for Pre-Placement Interviews and ₹50,000+ prize pools.
+          </p>
+
+          <!-- 4-Audience Dynamic Experience Switcher -->
+          <div class="persona-switcher" role="region" aria-label="Select Your Audience Experience">
+            <div class="persona-switcher__label">
+              <span>Tailor Experience For</span>
+              <span>4 Audiences • Real-Time Morph</span>
+            </div>
+            <div class="persona-tabs">
+              <button class="persona-tab is-active" data-persona-btn="students" type="button">
+                <span class="persona-tab__title">Students</span>
+                <span class="persona-tab__meta">Skills &amp; PPIs</span>
+              </button>
+              <button class="persona-tab" data-persona-btn="colleges" type="button">
+                <span class="persona-tab__title">Colleges</span>
+                <span class="persona-tab__meta">Chapters &amp; Trips</span>
+              </button>
+              <button class="persona-tab" data-persona-btn="companies" type="button">
+                <span class="persona-tab__title">Companies</span>
+                <span class="persona-tab__meta">Talent &amp; Audits</span>
+              </button>
+              <button class="persona-tab" data-persona-btn="founders" type="button">
+                <span class="persona-tab__title">Founders</span>
+                <span class="persona-tab__meta">Blueprint Lab</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__ctas">
+            <a href="#speaker-booth" class="btn btn--primary" id="hero-cta-primary">Launch 30s Speaker Booth</a>
+            <a href="#events" class="btn btn--ghost" id="hero-cta-secondary">Explore Live Competitions</a>
+          </div>
+        </div>
+
+        <!-- Right-Hand Dynamic Telemetry Card -->
+        <aside class="hero__telemetry" data-tilt aria-label="Persona Flightpath Summary">
+          <div class="telemetry__top">
+            <span class="mono" style="font-size:0.75rem; color:var(--text-secondary);">INTERACTUP // PROTOCOL</span>
+            <span class="telemetry__badge">PAN-INDIA NGO</span>
+          </div>
+          <h2 class="telemetry__persona-heading" id="telemetry-title">Student &amp; Youth Flightpath</h2>
+          <p class="telemetry__persona-copy" id="telemetry-copy">
+            Unlock live JAM rounds, Mock Press simulations, Founder’s Office internships, and National Core Committee leadership tracks.
+          </p>
+          <div class="telemetry__checklist" id="telemetry-checklist"></div>
+          <button class="btn btn--ghost" style="width:100%;" data-open-apply="Personalized InteractUp Onboarding" type="button">
+            Request Direct Onboarding →
+          </button>
+        </aside>
+      </div>
+
+      <!-- Verified Pan-India Impact Metrics -->
+      <div class="container hero__stats">
+        <div>
+          <div class="stat-card__value" data-count-to="6000" data-suffix="+">6,000+</div>
+          <div class="stat-card__label">Active Youth &amp; Professional Members</div>
+        </div>
+        <div>
+          <div class="stat-card__value" data-count-to="45" data-suffix="+">45+</div>
+          <div class="stat-card__label">Verified Pan-India Campus Chapters</div>
+        </div>
+        <div>
+          <div class="stat-card__value" data-count-to="400" data-suffix="+">400+</div>
+          <div class="stat-card__label">Live Business Cases Solved</div>
+        </div>
+        <div>
+          <div class="stat-card__value" data-count-to="50000" data-suffix="₹">₹50,000</div>
+          <div class="stat-card__label">Flagship Hackathon Pool + PPIs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Kinetic Marquee -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">✦ 30-Second Speaker Booth</span>
+        <span class="ticker-item">✦ Connect Circles</span>
+        <span class="ticker-item">✦ New Delhi University Immersion</span>
+        <span class="ticker-item">✦ Blueprint Syndicate</span>
+        <span class="ticker-item">✦ FLIVE Consulting Pvt Ltd</span>
+        <span class="ticker-item">✦ InteractUp Nexus National Hackathon</span>
+        <span class="ticker-item">✦ STRAT-X Case Championship</span>
+        <span class="ticker-item">✦ SIGNAL Mock Press</span>
+        <span class="ticker-item">✦ 30-Second Speaker Booth</span>
+        <span class="ticker-item">✦ Connect Circles</span>
+        <span class="ticker-item">✦ New Delhi University Immersion</span>
+        <span class="ticker-item">✦ Blueprint Syndicate</span>
+        <span class="ticker-item">✦ FLIVE Consulting Pvt Ltd</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ANIMATED STORY SLIDES DECK (INTERACTIVE 4-CHAPTER JOURNEY)
+         =================================================================== -->
+    <section class="story-slides-section" id="story-slides" data-section-id="#story-slides">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Animated Transformation Deck</span>
+          <h2 class="section-title">How InteractUp Turns Potential into <span class="text-gradient">Executive Presence.</span></h2>
+          <p class="section-subtitle">
+            Step through the four animated chapters of our youth acceleration engine—auto-advancing or controllable with arrows and tabs.
+          </p>
+        </div>
+
+        <div class="story-deck reveal" id="story-deck">
+          <div class="story-deck__nav">
+            <div class="story-tabs" id="story-tabs"></div>
+            <div class="story-controls">
+              <button class="story-arrow" id="story-prev" type="button" aria-label="Previous Slide">←</button>
+              <button class="story-arrow" id="story-next" type="button" aria-label="Next Slide">→</button>
+            </div>
+          </div>
+
+          <div class="story-stage" id="story-stage"></div>
+
+          <div class="story-progress-track">
+            <div class="story-progress-fill" id="story-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ECOSYSTEM BENTO (IVORY EDITORIAL CONTRAST SECTION)
+         =================================================================== -->
+    <section class="section--ivory" id="ecosystem" data-section-id="#ecosystem">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">The InteractUp Ecosystem</span>
+          <h2 class="section-title">Beyond theory. Built for stage presence, execution, and real-world velocity.</h2>
+          <p class="section-subtitle">
+            Bridging Engineering, Medical, Law, Management, Commerce, and Arts &amp; Sciences with corporate reality—without paywalls or elitist gatekeeping.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7 reveal" data-tilt>
+            <div>
+              <div class="bento-card__icon">🎙️</div>
+              <div class="bento-card__tag">Core Vertical 01 • Fluency Lab</div>
+              <h3>Public Speaking &amp; Live Rounds</h3>
+              <p>
+                Overcome stage hesitation through structured JAM (Just A Minute), Parliamentary Debates, Mock Press interrogation, Storytelling, and Theatre sprints—backed by real-time pacing and filler-word feedback.
+              </p>
+            </div>
+            <div class="bento-card__footer">
+              <span style="display:inline-flex; align-items:center;">
+                <span class="mini-wave"><span></span><span></span><span></span><span></span></span>
+                Zero-Cost Weekly Batches
+              </span>
+              <a href="#speaker-booth" class="btn btn--dark btn--sm">Try Speaker Booth →</a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--dark span-5 reveal" data-tilt>
+            <div>
+              <div class="bento-card__icon">🫂</div>
+              <div class="bento-card__tag">Core Vertical 02 • Safe Space</div>
+              <h3>Peer-Led Connect Circles</h3>
+              <p>
+                Small-group wellness &amp; networking circles built to combat urban student isolation, forge lifelong cross-campus friendships, and practice communication safely.
+              </p>
+            </div>
+            <div class="bento-card__footer">
+              <span>All Disciplines Welcome</span>
+              <button class="btn btn--primary btn--sm" data-open-apply="Connect Circles Weekly Cohort" type="button">Join a Circle</button>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal" data-tilt>
+            <div>
+              <div class="bento-card__icon">🏛️</div>
+              <div class="bento-card__tag">Institutional • New Delhi</div>
+              <h3>University Immersion</h3>
+              <p>
+                Multi-day experiential itineraries blending pedagogy workshops, live market audits, corporate visits, and behavioral leadership tracking.
+              </p>
+            </div>
+            <div class="bento-card__footer">
+              <span>45+ Partner Campuses</span>
+              <a href="#campus-map" style="color:#2563eb; text-decoration:none;">Explore Hubs →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal" data-tilt>
+            <div>
+              <div class="bento-card__icon">🚀</div>
+              <div class="bento-card__tag">Ventures • Syndicate</div>
+              <h3>Blueprint Syndicate</h3>
+              <p>
+                Collaborative startup builder lab for co-founder matchmaking, rapid business model stress-testing, MVP validation, and Elevate Demo Days.
+              </p>
+            </div>
+            <div class="bento-card__footer">
+              <span>Weekly Demo Sprints</span>
+              <a href="#labs" style="color:#2563eb; text-decoration:none;">Match Co-Founders →</a>
+            </div>
+          </article>
+
+          <article class="bento-card span-4 reveal" data-tilt>
+            <div>
+              <div class="bento-card__icon">🤝</div>
+              <div class="bento-card__tag">Industry • FLIVE Consulting</div>
+              <h3>Corporate &amp; Social Impact</h3>
+              <p>
+                Executed alongside FLIVE Consulting Pvt Ltd &amp; InteractUp Social—uniting enterprise brand mandates with grassroots youth literacy drives.
+              </p>
+            </div>
+            <div class="bento-card__footer">
+              <span>400+ Cases Solved</span>
+              <a href="#labs" style="color:#2563eb; text-decoration:none;">Partner Studio →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         30-SECOND SPEAKER BOOTH (REAL WEB AUDIO + SPEECH DIAGNOSTIC)
+         =================================================================== -->
+    <section class="section--dark" id="speaker-booth" data-section-id="#speaker-booth">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Signature Interactive Feature</span>
+          <h2 class="section-title">The 30-Second Speaker Booth <span class="text-gradient">Reimagined.</span></h2>
+          <p class="section-subtitle">
+            Test your composure right inside the browser. Grant microphone access for live Web Audio waveform &amp; Speech-to-Text diagnostics—or launch <strong>Instant Demo Simulation</strong> to experience the scorecard without a mic.
+          </p>
+        </div>
+
+        <div class="booth-shell reveal">
+          <div>
+            <div class="booth-modes" role="tablist" aria-label="Speaking Formats">
+              <button class="mode-chip is-active" data-booth-mode="jam" type="button">JAM (Just A Minute)</button>
+              <button class="mode-chip" data-booth-mode="mockpress" type="button">Mock Press</button>
+              <button class="mode-chip" data-booth-mode="boardroom" type="button">Boardroom Pitch</button>
+              <button class="mode-chip" data-booth-mode="debate" type="button">Impromptu Debate</button>
+            </div>
+
+            <div class="prompt-card">
+              <div class="prompt-card__meta">
+                <span id="booth-mode-badge">JAM • JUST A MINUTE</span>
+                <button class="btn btn--ghost btn--sm" id="booth-shuffle" type="button" style="padding:4px 12px; font-size:0.74rem;">
+                  ↻ Shuffle Prompt
+                </button>
+              </div>
+              <div class="prompt-card__text" id="booth-prompt-text">
+                Should universities replace final written exams with live public product demos?
+              </div>
+            </div>
+
+            <div class="waveform-box">
+              <canvas id="booth-waveform" aria-label="Live Audio Frequency Visualizer"></canvas>
+              <div class="waveform-timer" id="booth-timer">00:30</div>
+            </div>
+
+            <div class="booth-controls">
+              <button class="btn btn--primary" id="booth-start-mic" type="button">🎙️ Start Live Mic (30s)</button>
+              <button class="btn btn--ghost" id="booth-run-demo" type="button">⚡ Run Demo Simulation (10s)</button>
+              <button class="btn btn--ghost" id="booth-stop" type="button" disabled>■ Finish Early</button>
+            </div>
+
+            <div class="transcript-box" id="booth-transcript">
+              Live speech transcript &amp; filler-word telemetry will stream here once you begin speaking...
+            </div>
+          </div>
+
+          <div class="booth-scorecard">
+            <div>
+              <div class="mono" style="font-size:0.72rem; color:var(--accent-amber); margin-bottom:14px;">
+                EXECUTIVE CONFIDENCE DIAGNOSTIC
+              </div>
+              <div class="score-ring-wrap">
+                <div class="score-ring" id="booth-score-ring" style="--score: 88;">
+                  <div class="score-ring__inner">
+                    <span class="score-ring__num" id="booth-score-num">88</span>
+                    <span class="score-ring__label">SCORE</span>
+                  </div>
+                </div>
+                <div>
+                  <h3 id="booth-verdict" style="font-family:var(--font-display); font-size:1.25rem; margin-bottom:4px;">
+                    Ready to Calibrate
+                  </h3>
+                  <p id="booth-advice" style="font-size:0.86rem; color:var(--text-secondary);">
+                    Hit Start Live Mic or Run Demo Simulation to compute your WPM pace, filler ratio, and vocal steadiness.
+                  </p>
+                </div>
+              </div>
+
+              <div class="metric-bars">
+                <div>
+                  <div class="metric-bar__head">
+                    <span>Speaking Pace (Target 130–155)</span>
+                    <span class="mono" id="metric-wpm-val">138 WPM</span>
+                  </div>
+                  <div class="metric-bar__track"><div class="metric-bar__fill" id="metric-wpm-bar" style="width:76%;"></div></div>
+                </div>
+                <div>
+                  <div class="metric-bar__head">
+                    <span>Filler-Word Cleanliness</span>
+                    <span class="mono" id="metric-filler-val">0 detected</span>
+                  </div>
+                  <div class="metric-bar__track"><div class="metric-bar__fill" id="metric-filler-bar" style="width:96%;"></div></div>
+                </div>
+                <div>
+                  <div class="metric-bar__head">
+                    <span>Vocal Projection Stability</span>
+                    <span class="mono" id="metric-stability-val">90%</span>
+                  </div>
+                  <div class="metric-bar__track"><div class="metric-bar__fill" id="metric-stability-bar" style="width:90%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn--ghost" id="booth-export" type="button" style="width:100%;">
+              ↓ Download Diagnostic Scorecard (.txt)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PAN-INDIA INTERACTIVE CAMPUS NETWORK & IMMERSION EXPLORER
+         =================================================================== -->
+    <section class="section--ivory" id="campus-map" data-section-id="#campus-map">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">45+ Chapters • Pan-India Presence</span>
+          <h2 class="section-title">Explore India’s Campus Nexus &amp; Immersion Hubs.</h2>
+          <p class="section-subtitle">
+            Click any regional node to inspect active college networks, local sprint formats, and our signature 4-day New Delhi University Immersion itinerary.
+          </p>
+        </div>
+
+        <div class="map-explorer reveal">
+          <div class="india-map-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono" style="font-size:0.75rem; color:#94a3b8;">NETWORK TOPOLOGY // INDIA</span>
+              <span class="status-badge status-badge--live" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">45+ CHAPTERS</span>
+            </div>
+
+            <div class="india-svg-wrap">
+              <svg class="india-svg" viewBox="0 0 360 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive India Campus Chapters Map">
+                <path
+                  d="M155 28 L190 42 L205 74 L196 105 L234 128 L286 138 L314 166 L296 196 L262 204 L250 236 L220 278 L194 334 L172 384 L152 380 L132 332 L106 276 L92 224 L58 192 L62 160 L96 146 L112 108 L128 66 Z"
+                  fill="rgba(30, 41, 59, 0.72)"
+                  stroke="rgba(96, 165, 250, 0.4)"
+                  stroke-width="2"
+                />
+                <!-- Animated Neural Backbone Connections -->
+                <g class="neural-flow-line" stroke="rgba(96, 165, 250, 0.55)" stroke-width="1.8">
+                  <line x1="162" y1="128" x2="112" y2="248" />
+                  <line x1="162" y1="128" x2="242" y2="196" />
+                  <line x1="112" y1="248" x2="158" y2="344" />
+                  <line x1="158" y1="344" x2="204" y2="306" />
+                  <line x1="204" y1="306" x2="242" y2="196" />
+                  <line x1="162" y1="128" x2="204" y2="306" />
+                </g>
+                <g id="india-hub-nodes"></g>
+              </svg>
+            </div>
+
+            <div style="font-size:0.84rem; color:#94a3b8; display:flex; justify-content:space-between;">
+              <span>Click any glowing node to inspect chapter</span>
+              <span class="mono" style="color:#fbbf24;">6,000+ MEMBERS</span>
+            </div>
+          </div>
+
+          <div class="hub-panel">
+            <div>
+              <div class="hub-pills" id="hub-pills"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                <h3 id="hub-city" style="font-family:var(--font-display); font-size:1.8rem; font-weight:800;">New Delhi / NCR</h3>
+                <span class="status-badge status-badge--open" id="hub-badge">Flagship Immersion HQ</span>
+              </div>
+              <div class="mono" id="hub-stats" style="font-size:0.8rem; color:#2563eb; font-weight:700; margin-bottom:10px;"></div>
+              <p id="hub-summary" style="color:#475569; margin-bottom:10px;"></p>
+              <p id="hub-colleges" style="font-size:0.85rem; color:#0f172a; font-weight:600;"></p>
+
+              <div class="itinerary-list" id="hub-itinerary"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button class="btn btn--dark" id="generate-mou-btn" type="button">Launch Campus Chapter Charter</button>
+              <button class="btn btn--outline-dark" data-open-apply="University Immersion Cohort Booking" type="button">Book Immersion Delegation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SPLIT INTERACTIVE LABS: BLUEPRINT SYNDICATE + PARTNER ROI STUDIO
+         =================================================================== -->
+    <section class="section--dark" id="labs" data-section-id="#labs">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Interactive Decision Engines</span>
+          <h2 class="section-title">Build Ventures or Configure Brand ROI in Real Time.</h2>
+          <p class="section-subtitle">
+            Dedicated functional sandboxes for aspiring founders (Blueprint Syndicate) and corporate partners (FLIVE × InteractUp Partner Studio).
+          </p>
+        </div>
+
+        <div class="split-labs">
+          <div class="lab-card reveal" data-tilt>
+            <div>
+              <span class="mono" style="font-size:0.74rem; color:#ec4899;">LAB 01 // BLUEPRINT SYNDICATE</span>
+              <h3 style="font-family:var(--font-display); font-size:1.6rem; margin:10px 0 8px;">Co-Founder &amp; MVP Matchmaker</h3>
+              <p style="font-size:0.92rem; color:var(--text-secondary);">
+                Select your builder profile and startup stage to generate your matched Syndicate pod and 14-day validation sprint.
+              </p>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="syn-role">Your Primary Role</label>
+                  <select class="field-select" id="syn-role">
+                    <option value="builder">Full-Stack / AI Builder</option>
+                    <option value="strategist">Product &amp; Case Strategist</option>
+                    <option value="growth">Growth &amp; Brand Storyteller</option>
+                    <option value="designer">UI/UX Experience Designer</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="syn-sector">Target Vertical</label>
+                  <select class="field-select" id="syn-sector">
+                    <option value="EdTech & Skills">EdTech &amp; Skills</option>
+                    <option value="FinTech & SaaS">FinTech &amp; SaaS</option>
+                    <option value="Social Impact">Social Impact</option>
+                    <option value="Consumer D2C">Consumer D2C</option>
+                  </select>
+                </div>
+                <div class="field-group" style="grid-column:span 2;">
+                  <label for="syn-stage">Current Venture Stage</label>
+                  <select class="field-select" id="syn-stage">
+                    <option value="idea">0 → 1 Ideation &amp; Problem Discovery</option>
+                    <option value="mvp">Working Prototype / Campus Beta</option>
+                    <option value="scaling">Early Traction / Seeking GTM Scale</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="match-result" id="syn-output"></div>
+            </div>
+
+            <button class="btn btn--primary" id="syn-join-btn" type="button" style="width:100%;">
+              Apply with This Syndicate Profile →
+            </button>
+          </div>
+
+          <div class="lab-card reveal" data-tilt>
+            <div>
+              <span class="mono" style="font-size:0.74rem; color:var(--accent-amber);">LAB 02 // CORPORATE &amp; BRAND STUDIO</span>
+              <h3 style="font-family:var(--font-display); font-size:1.6rem; margin:10px 0 8px;">Partner Reach &amp; PPI Simulator</h3>
+              <p style="font-size:0.92rem; color:var(--text-secondary);">
+                Model your brand activation, case challenge, or hiring funnel across InteractUp’s 45+ campus network.
+              </p>
+
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="partner-type">Campaign Format</label>
+                  <select class="field-select" id="partner-type">
+                    <option value="hackathon">National Hackathon (Nexus Format)</option>
+                    <option value="case">Corporate Case Challenge (STRAT-X)</option>
+                    <option value="audit">Pan-India Gen-Z Brand Audit</option>
+                    <option value="immersion">Executive Immersion Track</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="partner-discipline">Talent Discipline</label>
+                  <select class="field-select" id="partner-discipline">
+                    <option>Engineering &amp; AI</option>
+                    <option>Management &amp; Strategy</option>
+                    <option>Law, Policy &amp; Commerce</option>
+                    <option>All Cross-Disciplinary</option>
+                  </select>
+                </div>
+                <div class="field-group" style="grid-column:span 2;">
+                  <label for="partner-campuses">
+                    Campus Coverage: <strong id="partner-campus-count" style="color:#fbbf24;">25 Campuses</strong>
+                  </label>
+                  <input class="field-range" id="partner-campuses" type="range" min="5" max="45" value="25" />
+                </div>
+              </div>
+
+              <div class="roi-output">
+                <div>
+                  <div class="roi-stat__val" id="roi-reach">4.8K+</div>
+                  <div class="roi-stat__lbl">Targeted Youth Reach</div>
+                </div>
+                <div>
+                  <div class="roi-stat__val" id="roi-subs">450+</div>
+                  <div class="roi-stat__lbl">Vetted Case/Code Subs</div>
+                </div>
+                <div>
+                  <div class="roi-stat__val" id="roi-ppi">35</div>
+                  <div class="roi-stat__lbl">PPI-Ready Finalists</div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn--ghost" id="partner-brief-btn" type="button" style="width:100%;">
+              Copy Brief &amp; Request Partner Deck →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EVENTS, HACKATHONS & COMMUNITY VOICES SLIDE STRIP
+         =================================================================== -->
+    <section class="section--ivory" id="events" data-section-id="#events">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow--dark">National Arena • Unstop &amp; Direct Tracks</span>
+          <h2 class="section-title">Active Challenges, Hackathons &amp; Leadership Tracks.</h2>
+          <p class="section-subtitle">
+            Filter live national competitions, inspect multi-round formats, and register directly with instant confirmation.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter Events">
+          <button class="filter-btn is-active" data-event-filter="all" type="button">All Tracks</button>
+          <button class="filter-btn" data-event-filter="hackathons" type="button">Hackathons &amp; Pitch</button>
+          <button class="filter-btn" data-event-filter="strategy" type="button">Strategy &amp; Brand</button>
+          <button class="filter-btn" data-event-filter="speaking" type="button">Speaking &amp; Debate</button>
+          <button class="filter-btn" data-event-filter="leadership" type="button">Core Committees</button>
+        </div>
+
+        <div class="events-grid" id="events-grid"></div>
+
+        <!-- Kinetic Community Voices Carousel -->
+        <div class="voices-band reveal">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="eyebrow eyebrow--dark" style="margin-bottom:8px;">Voices Across India</span>
+              <h3 style="font-family:var(--font-display); font-size:1.75rem; font-weight:800;">Students, Faculty, Founders &amp; Brand Leads</h3>
+            </div>
+            <span class="mono" style="font-size:0.75rem; color:#475569;">HOVER TO PAUSE • LIVE FEED</span>
+          </div>
+          <div class="voices-track" id="voices-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         NATIONAL CORE COMMITTEES & FAQ
+         =================================================================== -->
+    <section class="section--dark" id="committees" data-section-id="#committees">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">Governance &amp; Execution</span>
+          <h2 class="section-title">Powered by Three National Core Committees.</h2>
+          <p class="section-subtitle">
+            Students and young professionals work directly alongside the Founder’s Office and Core Leadership Team to execute national impact.
+          </p>
+        </div>
+
+        <div class="committees-grid" id="committees-grid"></div>
+
+        <div class="section-header section-header--center reveal" style="margin-top:32px; margin-bottom:32px;">
+          <h2 class="section-title" style="font-size:2.1rem;">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:14px;">
+            <img src="./assets/interactup-mark.svg" alt="InteractUp Logo" class="brand__logo" />
+            <div class="brand__text">
+              <span class="brand__name">InteractUp</span>
+              <span class="brand__tag">www.interactup.in</span>
+            </div>
+          </a>
+          <p style="font-size:0.9rem; color:var(--text-secondary); max-width:340px;">
+            A professionally driven national youth NGO &amp; community platform transforming students, colleges, brands, and founders across India.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Explore</h4>
+          <ul class="footer__links">
+            <li><a href="#story-slides">Animated Journey</a></li>
+            <li><a href="#ecosystem">Ecosystem Bento</a></li>
+            <li><a href="#speaker-booth">30s Speaker Booth</a></li>
+            <li><a href="#campus-map">45+ Campus Chapters</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Audiences</h4>
+          <ul class="footer__links">
+            <li><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Students &amp; Youth</button></li>
+            <li><a href="#campus-map">Colleges &amp; Universities</a></li>
+            <li><a href="#labs">Corporate &amp; Brand Partners</a></li>
+            <li><a href="#labs">Blueprint Syndicate Founders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Connect</h4>
+          <ul class="footer__links">
+            <li><a href="https://www.interactup.in" target="_blank" rel="noopener noreferrer">Official Portal (interactup.in)</a></li>
+            <li><a href="https://unstop.com" target="_blank" rel="noopener noreferrer">Unstop Challenges</a></li>
+            <li><button type="button" data-open-apply="Founder’s Office & Partnership Inquiry">Partner With Us</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 InteractUp Nexus National Hackathon Submission • Reimagined Digital Presence</span>
+        <span class="mono">Press ⌘K / Ctrl+K for Command Palette</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-panel cmd-panel">
+      <div class="cmd-input-wrap">
+        <span class="mono" style="color:var(--accent-primary);">⌘K</span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to Story Slides, Speaker Booth, Delhi Immersion, Partner ROI..." />
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Universal Quick-Apply / Event Rounds Modal -->
+  <div class="modal-backdrop" id="apply-backdrop" role="dialog" aria-modal="true" aria-labelledby="apply-target-name">
+    <div class="modal-panel">
+      <button class="modal-close" id="apply-close" type="button" aria-label="Close modal">×</button>
+      <span class="mono" style="font-size:0.72rem; color:var(--accent-amber);">INTERACTUP NEXUS // ACTION DESK</span>
+      <h3 id="apply-target-name" style="font-family:var(--font-display); font-size:1.55rem; margin:8px 0 18px;">
+        Join InteractUp
+      </h3>
+
+      <div id="rounds-preview-box" style="display:none;"></div>
+
+      <form id="apply-form">
+        <div class="form-grid" style="margin-top:0;">
+          <div class="field-group">
+            <label for="apply-name">Full Name</label>
+            <input class="field-input" id="apply-name" type="text" required placeholder="Aarav Sharma" />
+          </div>
+          <div class="field-group">
+            <label for="apply-email">Email Address</label>
+            <input class="field-input" id="apply-email" type="email" required placeholder="you@college.edu.in" />
+          </div>
+          <div class="field-group">
+            <label for="apply-org">College / Company</label>
+            <input class="field-input" id="apply-org" type="text" required placeholder="DTU / FLIVE / Independent" />
+          </div>
+          <div class="field-group">
+            <label for="apply-track">Your Persona</label>
+            <select class="field-select" id="apply-track">
+              <option>Student / Young Professional</option>
+              <option>College / Faculty Coordinator</option>
+              <option>Company / Brand Partner</option>
+              <option>Startup Founder / Community</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn--primary" type="submit" style="width:100%; margin-top:8px;">
+          Submit to InteractUp Nexus →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+</body>
+</html>
